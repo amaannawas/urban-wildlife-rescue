@@ -37,7 +37,7 @@ Feature numbers refer to the seven key features in the coursework brief:
 | R1 | Submit an incident with animal type, condition, location, animal count, immediate danger, special requirements and reporter contact details | 1 |
 | R2 | Receive a unique incident ID as confirmation | 1 |
 | R3 | Receive clear error messages if a report is invalid (e.g. missing location, unrecognised animal type) | 6 |
-| R4 | View the status of their own incidents only | 1, 4 |
+| R4 | View the status of their own incidents only | 1 |
 
 ### Staff Reporter
 Inherits R1 to R4 from Public Reporter.
@@ -45,12 +45,12 @@ Inherits R1 to R4 from Public Reporter.
 | ID | Requirement | Feature |
 |---|---|---|
 | R5 | Submit a report using their staff ID as the reporter identifier, while still providing all other required incident information | 1 |
-| R6 | View all incidents (read-only) | 1, 5 |
+| R6 | View all incidents (read-only) | 1 |
 
 ### Rescue Coordinator
 | ID | Requirement | Feature |
 |---|---|---|
-| R7 | View all incidents ordered with Critical first | 3, 5 |
+| R7 | View all incidents ordered with Critical first | 3 |
 | R8 | See the automatically calculated priority score and category (Critical, High, Medium, Low) | 3 |
 | R9 | See a ranked list of suitable available teams for an incident and assign one | 4 |
 | R10 | Have invalid assignments blocked (unavailable team, team without required equipment) | 6 |
@@ -75,7 +75,7 @@ Inherits R1 to R4 from Public Reporter.
 | SR2 | Save newly reported incidents, team assignments and incident status changes to CSV files | 5 |
 | SR3 | Handle the specified error cases: invalid animal type, invalid priority information, missing location, invalid team information, duplicate incident IDs, invalid CSV data, file read/write failures, unavailable team assignment, missing equipment assignment | 6 |
 | SR4 | Validate all user input before it is processed | 6 |
-| SR5 | Process multiple reports, calculate priorities, and search for teams concurrently using threads | 7 |
+| SR5 | Use threads to calculate the priorities of loaded incidents concurrently and to search for teams for multiple pending incidents concurrently | 7 |
 
 ## 4. Non-functional requirements
 
@@ -108,16 +108,17 @@ Detailed use case descriptions are provided for: Report Incident, Assess Inciden
 ### Requirement to use case traceability
 | Use case | Requirements covered |
 |---|---|
-| Report Incident | R1, R2, R3, R5, SR2, SR3, SR4, SR5 |
+| Report Incident | R1, R2, R3, R5, SR2, SR3, SR4 |
 | View My Incident | R4 |
-| View All Incidents | R6, R7 |
-| Assess Incident Priority | R8, SR5 |
+| View All Incidents | R6, R7, R8 |
+| Assess Incident Priority | R8 |
 | Register Rescue Team | R11, R14, SR2 |
-| Search Available Teams | R9, R15, SR5 |
+| Search Available Teams | R9, R15 |
 | Assign Rescue Team | R9, R10, R13, R15, SR2, SR3 |
 | Re-check Pending Incidents | R13, R15, SR5 |
 | Update Incident Status | R16, SR2 |
-| Generate Rescue Report | R12, SR1 |
+| Generate Rescue Report | R12 |
+| Load Data (system start-up, not a use case; sequence diagram SD6) | SR1, SR3, SR5, NFR1, NFR2 |
 
 ---
 
@@ -179,7 +180,7 @@ Includes Assess Incident Priority
 
 **Alternative Courses**
 - Line 2: If the location does not match a known risk, the system uses the lowest location risk.
-- Line 3: If the priority score cannot be calculated or is outside the valid range, the system displays an error message and the Reporter returns to step 3 of Report Incident.
+- Line 3: If the priority score cannot be calculated or is outside the valid range, the use case ends without recording a priority. Report Incident displays an error message and the Reporter returns to its step 3.
 
 **Related Use Cases**
 None. This use case is included by Report Incident.
