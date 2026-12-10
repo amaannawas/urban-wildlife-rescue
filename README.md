@@ -17,4 +17,17 @@ CM2601 Object-Oriented Development coursework. A console-based Java application 
 - `docs` : diagrams
 
 ## How to run
-Instructions will be added once the application is complete.
+Run these commands from the project folder (the folder containing `src` and `data`), or run `ui.ConsoleMenu` from the IDE.
+
+macOS / Linux:
+```
+javac -d out $(find src -name "*.java")
+java -cp out ui.ConsoleMenu
+```
+
+Windows (Command Prompt):
+```
+dir /s /b src\*.java > sources.txt
+javac -d out @sources.txt
+java -cp out ui.ConsoleMenu
+```

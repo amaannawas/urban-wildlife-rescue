@@ -29,3 +29,7 @@ bin/
 ### Mac OS ###
 .DS_Store
 *.log
+
+### Java build output ###
+*.class
+sources.txt
