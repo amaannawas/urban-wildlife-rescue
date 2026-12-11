@@ -192,6 +192,11 @@ public class IncidentManager {
         }
     }
 
+    // Used to undo a team registration that could not be saved.
+    public void removeTeam(String teamId) {
+        teams.remove(key(teamId));
+    }
+
     public RescueTeam findTeam(String teamId) throws InvalidTeamException {
         RescueTeam team = teamId == null ? null : teams.get(key(teamId));
         if (team == null) {
