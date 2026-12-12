@@ -332,10 +332,26 @@ public class ConsoleMenu {
     private void registerTeam() {
         System.out.println();
         System.out.println("Enter the team details. Separate multiple values with commas.");
-        String teamId = readText("Team ID: ");
+        String teamId;
+        while (true) {
+            teamId = readText("Team ID (blank to cancel): ");
+            if (teamId.isEmpty()) {
+                return;
+            }
+            boolean taken = false;
+            for (RescueTeam existing : manager.getAllTeams()) {
+                if (existing.getTeamId().equalsIgnoreCase(teamId)) {
+                    taken = true;
+                }
+            }
+            if (!taken) {
+                break;
+            }
+            System.out.println("Error: Team ID " + teamId + " already exists. Please enter another ID.");
+        }
         List<String> members = readList("Team members: ");
         List<String> categories = readList("Animal categories (bird, reptile, mammal): ");
-        List<String> skills = readList("Rescue skills (e.g. bird handling, rooftop rescue): ");
+        List<String> skills = readList("Rescue skills, including bird, reptile or mammal handling for each category: ");
         List<Equipment> equipment = new ArrayList<>();
         for (String name : readList("Equipment (blank if none): ")) {
             equipment.add(new Equipment(name));
@@ -410,6 +426,16 @@ public class ConsoleMenu {
             String incidentId = readText("Incident ID (blank to cancel): ");
             if (incidentId.isEmpty()) {
                 return;
+            }
+            boolean listed = false;
+            for (RescueIncident incident : active) {
+                if (incident.getIncidentId().equalsIgnoreCase(incidentId)) {
+                    listed = true;
+                }
+            }
+            if (!listed) {
+                System.out.println("Error: " + incidentId.toUpperCase() + " is not one of the active incidents above.");
+                continue;
             }
             System.out.println("New status: 1. In progress  2. Completed");
             IncidentStatus newStatus = readInt("Choose a status: ", 1, 2) == 1

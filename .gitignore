@@ -33,3 +33,8 @@ bin/
 ### Java build output ###
 *.class
 sources.txt
+
+### Application output ###
+data/report.txt
+*.tmp
+*.lck

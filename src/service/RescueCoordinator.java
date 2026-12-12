@@ -117,8 +117,12 @@ public class RescueCoordinator {
         Map<String, Future<List<RescueTeam>>> tasks = new LinkedHashMap<>();
         for (RescueIncident incident : manager.getAllIncidentsByPriority()) {
             if (incident.getStatus() == IncidentStatus.PENDING_ASSIGNMENT) {
-                tasks.put(incident.getIncidentId(),
-                        executor.submit(() -> matcher.findSuitableTeams(incident, teams)));
+                tasks.put(incident.getIncidentId(), executor.submit(() -> {
+                    List<RescueTeam> found = matcher.findSuitableTeams(incident, teams);
+                    LOGGER.info("Searched teams for " + incident.getIncidentId() + " on "
+                            + Thread.currentThread().getName() + ": " + found.size() + " suitable");
+                    return found;
+                }));
             }
         }
 
@@ -160,7 +164,7 @@ public class RescueCoordinator {
                 }
             }
             if (count > 0) {
-                counts.add(displayName(status) + " " + count);
+                counts.add(status + " " + count);
             }
         }
         if (!counts.isEmpty()) {
@@ -201,15 +205,21 @@ public class RescueCoordinator {
         if (isBlankList(team.getAnimalCategories())) {
             throw new InvalidTeamException("Team " + id + " has no animal categories.");
         }
+        if (isBlankList(team.getSkills())) {
+            throw new InvalidTeamException("Team " + id + " has no rescue skills.");
+        }
+        // Each category needs its handling skill, otherwise the team could never be matched.
         for (String category : team.getAnimalCategories()) {
+            Animal animal;
             try {
-                Animal.createAnimal(category);
+                animal = Animal.createAnimal(category);
             } catch (InvalidAnimalTypeException e) {
                 throw new InvalidTeamException("Team " + id + ": " + e.getMessage());
             }
-        }
-        if (isBlankList(team.getSkills())) {
-            throw new InvalidTeamException("Team " + id + " has no rescue skills.");
+            if (!team.hasSkill(animal.getRequiredSkill())) {
+                throw new InvalidTeamException("Team " + id + " handles " + animal.getCategory().toLowerCase()
+                        + "s but has no " + animal.getRequiredSkill() + " skill.");
+            }
         }
         if (team.getMaxIncidents() < 1) {
             throw new InvalidTeamException("Team " + id + " must handle at least 1 incident at a time.");
@@ -230,11 +240,5 @@ public class RescueCoordinator {
 
     private boolean isWaiting(IncidentStatus status) {
         return status == IncidentStatus.REPORTED || status == IncidentStatus.PENDING_ASSIGNMENT;
-    }
-
-    // PENDING_ASSIGNMENT becomes "Pending assignment".
-    private String displayName(IncidentStatus status) {
-        String name = status.name().replace('_', ' ').toLowerCase();
-        return Character.toUpperCase(name.charAt(0)) + name.substring(1);
     }
 }

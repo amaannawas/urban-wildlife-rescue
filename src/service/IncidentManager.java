@@ -99,6 +99,8 @@ public class IncidentManager {
             tasks.add(executor.submit(() -> {
                 try {
                     assessPriority(incident);
+                    LOGGER.info(incident.getIncidentId() + " assessed as " + incident.getPriority()
+                            + " on " + Thread.currentThread().getName());
                 } catch (InvalidPriorityException e) {
                     LOGGER.warning("Could not assess incident " + incident.getIncidentId()
                             + ": " + e.getMessage());

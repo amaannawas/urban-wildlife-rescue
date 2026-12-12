@@ -182,14 +182,19 @@ public class FileManager {
         String teamId = required(fields.get(0), "team ID");
         List<String> members = requiredList(fields.get(1), "team members");
         List<String> categories = requiredList(fields.get(2), "animal categories");
+        List<String> skills = requiredList(fields.get(3), "skills");
         for (String category : categories) {
+            Animal animal;
             try {
-                Animal.createAnimal(category);
+                animal = Animal.createAnimal(category);
             } catch (InvalidAnimalTypeException e) {
                 throw new InvalidCsvDataException(e.getMessage(), e);
             }
+            if (!containsIgnoreCase(skills, animal.getRequiredSkill())) {
+                throw new InvalidCsvDataException("Team " + teamId + " handles " + animal.getCategory().toLowerCase()
+                        + "s but has no " + animal.getRequiredSkill() + " skill.");
+            }
         }
-        List<String> skills = requiredList(fields.get(3), "skills");
         List<Equipment> equipment = new ArrayList<>();
         for (String name : splitList(fields.get(4))) {
             equipment.add(new Equipment(name));
@@ -268,6 +273,15 @@ public class FileManager {
         if (!needsTeam && team != null) {
             throw new InvalidCsvDataException("Status " + status + " cannot have an assigned team.");
         }
+    }
+
+    private boolean containsIgnoreCase(List<String> values, String target) {
+        for (String value : values) {
+            if (value.equalsIgnoreCase(target)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private boolean isActive(IncidentStatus status) {
