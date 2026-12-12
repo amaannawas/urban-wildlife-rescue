@@ -1,1 +1,19 @@
 incidentId,animalType,condition,location,animalCount,immediateDanger,specialRequirements,reporterType,reporterContact,priority,status,assignedTeamId
+INC-0001,Bird,INJURED,"Galle Road, Wellawatte",1,true,Ladder,PUBLIC,0771234567,CRITICAL,REPORTED,
+INC-0002,Reptile,TRAPPED,"Storm drain near Dehiwala Zoo, Dehiwala",1,false,Snake hook,STAFF,STF-014,MEDIUM,REPORTED,
+INC-0003,Mammal,ABANDONED,"Viharamahadevi Park, Colombo 07",3,false,,PUBLIC,kumari.s@gmail.com,MEDIUM,REPORTED,
+INC-0004,Reptile,TRAPPED,"Beira Lake water edge, Colombo 02",1,true,"Boat, Snake hook",PUBLIC,0712345678,CRITICAL,PENDING_ASSIGNMENT,
+INC-0005,Mammal,INJURED,"High Level Road, Nugegoda",1,true,Animal carrier,PUBLIC,0759876543,CRITICAL,ASSIGNED,T05
+INC-0006,Bird,DISPLACED,"Rooftop of Liberty Plaza, Kollupitiya",2,false,"Ladder, Net",STAFF,STF-007,MEDIUM,ASSIGNED,T01
+INC-0007,Reptile,TRAPPED,"Garden well, Dehiwala",1,false,"Snake hook, Gloves",PUBLIC,0723456789,MEDIUM,IN_PROGRESS,T02
+INC-0008,Mammal,DISPLACED,"Back garden, Rajagiriya",1,false,,PUBLIC,0764567890,LOW,COMPLETED,T04
+INC-0009,Bird,INJURED,"Independence Square, Colombo 07",4,false,Net,STAFF,STF-014,HIGH,COMPLETED,T01
+INC-0010,Mammal,TRAPPED,"Storm drain beside Baseline Road, Borella",2,true,Animal carrier,PUBLIC,0778765432,CRITICAL,REPORTED,
+INC-0011,Mammal,ABANDONED,"Diyatha Uyana park, Battaramulla",5,false,Cage trap,PUBLIC,nuwan.p@yahoo.com,MEDIUM,PENDING_ASSIGNMENT,
+INC-0012,Reptile,INJURED,"Duplication Road, Bambalapitiya",1,false,Snake hook,STAFF,STF-021,HIGH,REPORTED,
+INC-0013,Fish,TRAPPED,"Pond, Mount Lavinia",3,false,Net,PUBLIC,0701112223,,REPORTED,
+INC-0014,Bird,INJURED,,1,false,,PUBLIC,0702223334,,REPORTED,
+INC-0015,Mammal,DISPLACED,"Park Road, Colombo 05",two,false,,PUBLIC,0703334445,,REPORTED,
+INC-0016,Mammal,INJURED,"Kotte Road, Kotte",1,true,Animal carrier,STAFF,STF-007,,ASSIGNED,T09
+INC-0017,Bird,TRAPPED,"Rooftop, Maradana",1,false,Ladder,PUBLIC,0704445556,,ASSIGNED,
+INC-0003,Bird,DISPLACED,"Town Hall, Colombo 07",1,false,,PUBLIC,0705556667,,REPORTED,

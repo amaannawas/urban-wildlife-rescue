@@ -1,1 +1,9 @@
 teamId,members,animalCategories,skills,equipment,status,maxIncidents,operatingArea
+T01,Nimal Perera;Ayesha Fernando;Kasun Silva,Mammal;Bird,mammal handling;bird handling,Animal carrier;Ladder;Net,ASSIGNED,3,Colombo 07
+T02,Ruwan Jayasinghe;Fathima Rizvi,Reptile;Mammal,reptile handling;mammal handling,Snake hook;Gloves;Animal carrier,ASSIGNED,2,Dehiwala
+T03,Dilani Wickramasinghe;Sahan Gunawardena,Bird,bird handling,Net;Animal carrier,AVAILABLE,2,Wellawatte
+T04,Tharindu Bandara;Shalini Ratnayake;Imran Hassan,Mammal;Reptile;Bird,mammal handling;reptile handling;bird handling,Animal carrier;Ladder;Net;Snake hook;Boat,UNAVAILABLE,3,Rajagiriya
+T05,Chamara Dissanayake;Nadeesha Herath,Mammal,mammal handling,Animal carrier;Cage trap,ASSIGNED,1,Nugegoda
+T02,Lahiru Mendis;Priya Kumar,Reptile,reptile handling,Snake hook,AVAILABLE,2,Moratuwa
+T06,Sanduni Abeysekara;Ravi Nair,Fish,fish handling,Net,AVAILABLE,2,Mount Lavinia
+T07,Kavindu Senanayake,Bird,bird handling,Net;Ladder,AVAILABLE,0,Kotte
