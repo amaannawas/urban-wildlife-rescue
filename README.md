@@ -31,3 +31,18 @@ dir /s /b src\*.java > sources.txt
 javac -d out @sources.txt
 java -cp out ui.ConsoleMenu
 ```
+## How to run the tests
+JUnit 5 is included as `lib/junit.jar`. In the IDE, mark `test` as a test sources root and add `lib/junit.jar` as a library.
+
+macOS / Linux:
+```
+javac -d out -cp lib/junit.jar $(find src test -name "*.java")
+java -jar lib/junit.jar execute -cp out --scan-classpath
+```
+
+Windows (Command Prompt):
+```
+dir /s /b src\*.java test\*.java > sources.txt
+javac -d out -cp lib\junit.jar @sources.txt
+java -jar lib\junit.jar execute -cp out --scan-classpath
+```
